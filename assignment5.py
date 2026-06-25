@@ -80,11 +80,112 @@ class Transfer_Funds(Transaction):
         print(f'TRANSFER AMOUNT: UGX. {self.transfer_amount}')
         print(f'RECIPIENT ACCOUNT: {self.recipient_account_number}')
         print(f'ACCOUNT BALANCE: UGX. {self.new_balance}')
+
+
+def ask_exit_or_continue():
+    """Ask the user after each transaction what to do next."""
+    while True:
+        print("\n" + "-" * 35)
+        print("What would you like to do next?")
+        print("1. Go back to Main Menu")
+        print("2. Exit the program")
+        choice = input("Enter your choice (1 or 2): ").strip()
         
-        
+        if choice == "1":
+            return True   # Continue to main menu
+        elif choice == "2":
+            print("\n✅ Thank you for banking with us. Goodbye!")
+            return False  # Exit program
+        else:
+            print("❌ Invalid choice. Please enter 1 or 2.")
+
+
+def main():
+    print("=== WELCOME TO THE BANKING SYSTEM ===")
     
+    # Get account details
+    account_number = input("Enter your account number: ")
+    
+    while True:
+        try:
+            account_balance = float(input("Enter your current account balance: UGX "))
+            if account_balance >= 0:
+                break
+            print("Balance cannot be negative.")
+        except ValueError:
+            print("Invalid input. Please enter a number.")
+
+    # --- Main menu loop ---
+    while True:
+        print("\n" + "=" * 35)
+        print("SELECT TRANSACTION TYPE:")
+        print("1. Withdraw Cash")
+        print("2. Deposit Cash")
+        print("3. Transfer Funds")
+        print("4. Exit")
+        choice = input("Enter your choice (1-4): ").strip()
+
+        # ---- OPTION 1: WITHDRAW ----
+        if choice == "1":
+            try:
+                amount = float(input("Enter amount to withdraw: UGX "))
+                transaction = Withdraw_Cash(account_number, amount, account_balance)
+                transaction.transaction_details(amount)
+                account_balance = transaction._get_account_balance()
+                transaction.print_withdraw_details
+            except ValueError:
+                print("❌ Invalid amount. Please enter numbers only.")
+            
+            # Ask what to do next
+            if not ask_exit_or_continue():
+                return  # Exit the program
+
+        # ---- OPTION 2: DEPOSIT ----
+        elif choice == "2":
+            try:
+                amount = float(input("Enter amount to deposit: UGX "))
+                transaction = Deposit(account_number, amount, account_balance)
+                transaction.transaction_details(amount)
+                account_balance = transaction._get_account_balance()
+                transaction.print_deposit_details
+            except ValueError:
+                print("❌ Invalid amount. Please enter numbers only.")
+            
+            if not ask_exit_or_continue():
+                return
+
+        # ---- OPTION 3: TRANSFER ----
+        elif choice == "3":
+            try:
+                amount = float(input("Enter amount to transfer: UGX "))
+                recipient = input("Enter recipient account number: ")
+                transaction = Transfer_Funds(account_number, amount, account_balance)
+                transaction.transaction_details(amount, recipient)
+                account_balance = transaction._get_account_balance()
+                transaction.print_transfer_details
+            except ValueError:
+                print("❌ Invalid amount. Please enter numbers only.")
+            
+            if not ask_exit_or_continue():
+                return
+
+        # ---- OPTION 4: EXIT ----
+        elif choice == "4":
+            print("\n✅ Thank you for banking with us. Goodbye!")
+            break
+
+        # ---- INVALID OPTION ----
+        else:
+            print("❌ Invalid choice. Please select 1, 2, 3, or 4.")
+            # Invalid menu choice: ask if they want to try again or exit
+            if not ask_exit_or_continue():
+                return
+
+# Run the program
+if __name__ == "__main__":
+    main()
         
-jonahs_account = Withdraw_Cash('2319902212',0,14000000)
+'''jonahs_account = Withdraw_Cash('2319902212',0,14000000)
 jonahs_account.transaction_details(1200000)
 jonahs_account.print_withdraw_details
 
@@ -96,4 +197,4 @@ mercys_account.print_deposit_details
 
 transfer_account = Transfer_Funds('9911002233',0,5000000)
 transfer_account.transaction_details(1500000,'4455667788')
-transfer_account.print_transfer_details
+transfer_account.print_transfer_details'''
