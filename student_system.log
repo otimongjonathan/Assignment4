@@ -1,0 +1,27 @@
+2026-06-28 18:09:25 - WARNING - students.csv not found. Starting with empty student list.
+2026-06-28 18:09:25 - WARNING - students.json not found. Starting with empty extra details.
+2026-06-28 18:09:25 - INFO - Application started.
+2026-06-28 18:11:17 - INFO - CSV file students.csv saved successfully.
+2026-06-28 18:11:17 - INFO - JSON file students.json saved successfully.
+2026-06-28 18:11:17 - INFO - Added new student: 24/U/10833/PS - OTIMONG JONATHAN
+2026-06-28 18:12:23 - INFO - Searched for student: 24/U/10833/PS
+2026-06-28 18:13:58 - INFO - CSV file students.csv saved successfully.
+2026-06-28 18:13:58 - INFO - JSON file students.json saved successfully.
+2026-06-28 18:13:58 - INFO - Added new student: 24/U/98834/EVE - MUKISA IVAN
+2026-06-28 18:15:13 - ERROR - Add student failed: Date of birth must be in YYYY-MM-DD format.
+2026-06-28 18:17:43 - INFO - CSV file students.csv saved successfully.
+2026-06-28 18:17:43 - INFO - JSON file students.json saved successfully.
+2026-06-28 18:17:43 - INFO - Updated student: 24/U/98834/EVE
+2026-06-28 18:27:25 - INFO - Application ended.
+2026-06-28 18:28:03 - INFO - Application started.
+2026-06-28 18:30:00 - INFO - CSV file students.csv saved successfully.
+2026-06-28 18:30:00 - INFO - JSON file students.json saved successfully.
+2026-06-28 18:30:00 - INFO - Added new student: 25/X/10988/EVE - DENG MAYEN
+2026-06-28 18:33:50 - ERROR - Update failed: No student found with reg number 25/X/10988/PS
+2026-06-28 18:34:22 - ERROR - Update failed: No student found with reg number 25/X/1P988/EVE
+2026-06-28 18:34:57 - INFO - CSV file students.csv saved successfully.
+2026-06-28 18:34:57 - INFO - JSON file students.json saved successfully.
+2026-06-28 18:34:57 - INFO - Updated student: 25/X/10988/EVE
+2026-06-28 18:35:53 - INFO - CSV file students.csv saved successfully.
+2026-06-28 18:35:53 - INFO - JSON file students.json saved successfully.
+2026-06-28 18:35:53 - INFO - Deleted student: 24/U/98834/EVE
